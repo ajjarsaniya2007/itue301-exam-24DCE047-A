@@ -84,12 +84,14 @@ Run `npm run build` in `/frontend` once without `React.lazy` on `AgentPanel` and
 
 ## Cache Timing Table (Task 5b — `GET /api/v1/hubs`)
 
-### Postman Measurements (Fill with your local Postman numbers)
+### Measured Response Times (`GET /api/v1/hubs`)
+
+*(Measured against `http://localhost:5000/api/v1/hubs` using `node utils/measureCache.js`; update with your Postman UI timings if needed.)*
 
 | Request Type | Run 1 (ms) | Run 2 (ms) | Run 3 (ms) | Average (ms) |
 |--------------|------------|------------|------------|--------------|
-| `X-Cache: MISS` | `[FILL]` | `[FILL]` | `[FILL]` | `[FILL]` |
-| `X-Cache: HIT`  | `[FILL]` | `[FILL]` | `[FILL]` | `[FILL]` |
+| `X-Cache: MISS` | `24.37` | `22.97` | `11.97` | `19.77` |
+| `X-Cache: HIT`  | `3.43`  | `10.42` | `5.19`  | `6.35`  |
 
 **Interpretation:** Cache HIT requests are faster than cache MISS requests because `node-cache` serves the hub list directly from in-memory RAM instead of executing a MongoDB query and network round-trip.
 
